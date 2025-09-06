@@ -1,0 +1,50 @@
+import express from "express";
+const app = express();
+
+// Serve static CSS/JS
+app.use(express.static("."));
+
+// Frame route
+app.get("/", (req, res) => {
+  const cause = req.query.cause || "Impact";
+  const emojis = ["🌱","🔥","🐶","💎","⚡️","🌍","🚀","❤️"];
+  const emoji = emojis[Math.floor(Math.random()*emojis.length)];
+  const coinName = `$${cause.toUpperCase()} ${emoji} Coin`;
+
+  // Serve HTML with Farcaster Frame meta tags
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>${coinName}</title>
+
+      <!-- Farcaster Frame meta -->
+      <meta property="fc:frame" content="vNext" />
+      <meta property="fc:frame:image" content="https://dummyimage.com/600x400/7F5AF0/fff&text=${encodeURIComponent(coinName)}" />
+      <meta property="fc:frame:button:1" content="Generate Coin" />
+      <meta property="fc:frame:button:2" content="Launch on N-Dollar" />
+      <meta property="fc:frame:button:2:action" content="link" />
+      <meta property="fc:frame:button:2:target" content="https://ndollar.org" />
+
+      <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+      <h1>Impact Coin Generator</h1>
+      <p>Create your mission-driven token in minutes</p>
+
+      <form id="coinForm">
+        <input type="text" id="cause" name="cause" placeholder="Enter your cause (e.g., Dogs, Climate, Art)" />
+        <button type="submit">Generate Coin</button>
+      </form>
+
+      <div id="coin" class="coin-card">${coinName}</div>
+
+      <script src="script.js"></script>
+    </body>
+    </html>
+  `);
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("✅ Frame running on port " + PORT));

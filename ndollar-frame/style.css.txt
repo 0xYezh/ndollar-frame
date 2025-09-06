@@ -1,0 +1,51 @@
+body {
+  background: linear-gradient(135deg, #7F5AF0, #2D99FF, #00CFFF);
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+input {
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.1);
+  color: #ffffff;
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 25px;
+  border-radius: 12px;
+  border: none;
+  background: #7F5AF0;
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(127,90,240,0.5);
+}
+button:hover {
+  box-shadow: 0 0 20px rgba(127,90,240,0.8);
+}
+
+.coin-card {
+  margin-top: 25px;
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.15);
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  display: inline-block;
+}
